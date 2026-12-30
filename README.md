@@ -1,19 +1,29 @@
 # Baseline website
 
-This repository contains the public, standalone deployment of Baseline's approved website. It includes the finished HTML, JavaScript, responsive images, fonts with their licenses, sharing image, browser icons, and Briefing Paper No.1, *Measuring the AI Economy* (19 pages). No private project history, drafts or credentials are included.
+This repository is the source of truth for the public Baseline website at **https://www.baselineindex.org/**. GitHub Pages hosts the complete static site from the root of `main`; pushing approved changes to that branch triggers publication. No Manus project, storage gateway, build service or running server is required to serve the site.
 
-GitHub Pages publishes the root of `main`. `.nojekyll` keeps the site as plain static files; no dependency installation or backend is required. The configured production origin is `https://www.baselineindex.org/`; GitHub redirects the default Pages address to it. Local paths are relative so assets work at the custom-domain root.
+The repository includes the finished HTML and embedded CSS, all website JavaScript, responsive photographs, logos, locally served fonts and their licenses, the Open Graph sharing image, browser and Apple touch icons, and the full 19-page *Measuring the AI Economy* briefing PDF. No private project history, drafts or credentials are included. `.nojekyll` keeps publishing as plain static files.
 
-Inquiry and newsletter forms remain intentionally unavailable until real service endpoints are connected. Email fallbacks remain available.
+## Hosting and domains
 
-## Custom-domain cutover
+`CNAME` specifies `www.baselineindex.org`. GitHub Pages has HTTPS enforcement enabled, and the apex domain redirects to the www address. The canonical URL, Open Graph/Twitter image URLs, copyable briefing citation, robots sitemap URL and sitemap entry use `https://www.baselineindex.org/`. Social images are served from this domain, not a temporary raw-content URL.
 
-Once ready to point DNS to GitHub, set **Settings → Pages → Custom domain** to `www.baselineindex.org`, not `.com`. Update the existing GoDaddy `www` CNAME to `sidscott1410.github.io` (without a URL scheme, path or repository name). Replace the parked root `@` A record with four A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Preserve all email, verification, NS, SOA and `_domainconnect` records. GitHub supports the apex-to-www redirect when both DNS variants point correctly to Pages. Enable Enforce HTTPS once GitHub has issued the certificate.
+GoDaddy remains the DNS and domain-registration provider. The `www` CNAME points to `sidscott1410.github.io`; the root has the four GitHub Pages A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`. These records are already configured. Keep all unrelated email, verification and nameserver records unchanged.
 
-The canonical URL, Open Graph/Twitter absolute image URLs, copyable briefing citation, robots sitemap URL and sitemap entry now use `https://www.baselineindex.org`. Configure the custom domain before switching DNS to reduce domain-takeover risk. Do not keep conflicting parked or old-host website records.
+All images, fonts, icons, scripts and the briefing are first-party files in this repository. The former externally loaded analytics script has been removed so the site has no third-party runtime script dependency. Research citations remain ordinary outbound links; they are not hosting dependencies. GitHub still performs its normal hosting and request logging.
 
-Official setup guide: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+## Browser icons and sharing image
 
-## Browser icons and sharing image refresh
+The sharing image is `assets/og-baseline-v3.png`, with matching Open Graph and Twitter metadata. Explicit, versioned icon links are supplemented by conventional root `favicon.ico`, `favicon.png`, `apple-touch-icon.png` and `apple-touch-icon-precomposed.png` files. The approved images and website design are unchanged.
 
-Standard root `favicon.ico`, `favicon.png`, `apple-touch-icon.png` and `apple-touch-icon-precomposed.png` supplement explicit versioned icon links. The OG/Twitter image is temporarily served from this repository through `raw.githubusercontent.com` over HTTPS while the custom-domain certificate is pending. The same image also lives at `assets/og-baseline-v3.png`. Once domain HTTPS works, restore the OG/Twitter URL to `https://www.baselineindex.org/assets/og-baseline-v3.png`. The website design and visible content are unchanged.
+## Forms and newsletter
+
+Inquiry and newsletter forms remain intentionally unavailable until actual service endpoints are configured. Email contact fallbacks remain available. No submission backend, subscriber database or Substack publication was previously connected, so none has been transferred or represented as working. GitHub Pages does not execute server-side applications. Future form or newsletter services must be configured separately; do not store administrative credentials in this public repository.
+
+## Legacy deployment
+
+The former Manus-hosted copy is not used by the production domain and is not needed to render or publish the GitHub site. To take that duplicate offline, the owner must use the original Manus website panel: **Settings → General → Publish & Access → Unpublish**. Unpublishing the old copy does not affect this repository or GitHub Pages. Do not delete project data merely to change hosting.
+
+## Reference
+
+GitHub's official custom-domain guide: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
